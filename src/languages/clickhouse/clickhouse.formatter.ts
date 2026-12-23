@@ -265,7 +265,7 @@ export const clickhouse: DialectOptions = {
           // will be formatted as `{'foo': 1}` rather than `{foo: 1}`.
           regex: String.raw`\{[^:']+:[^}]+\}`,
           key: v => {
-            const match = /\{([^:]+):/.exec(v);
+            const match = /^\{([^:]+):/.exec(v);
             return match ? match[1].trim() : v;
           },
         },
