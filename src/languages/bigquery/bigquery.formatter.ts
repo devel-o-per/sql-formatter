@@ -220,7 +220,8 @@ function detectArraySubscripts(tokens: Token[]) {
 // Combines multiple tokens forming a parameterized type like STRUCT<ARRAY<INT64>> into a single token
 function combineParameterizedTypes(tokens: Token[]) {
   const processed: Token[] = [];
-  for (let i = 0; i < tokens.length; i++) {
+  let i = 0;
+  while (i < tokens.length) {
     const token = tokens[i];
 
     if ((isToken.ARRAY(token) || isToken.STRUCT(token)) && tokens[i + 1]?.text === '<') {
@@ -232,9 +233,10 @@ function combineParameterizedTypes(tokens: Token[]) {
         text: typeDefTokens.map(formatTypeDefToken('text')).join(''),
         start: token.start,
       });
-      i = endIndex;
+      i = endIndex + 1;
     } else {
       processed.push(token);
+      i++;
     }
   }
   return processed;
