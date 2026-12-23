@@ -23,7 +23,7 @@ export function disambiguateTokens(tokens: Token[]): Token[] {
   return tokens
     .map(propertyNameKeywordToIdent)
     .map(keywordAliasAfterAs)
-    .map(funcNameToIdent)
+    .map((token, i, allTokens) => funcNameToIdent(token, i, allTokens))
     .map(dataTypeToParameterizedDataType)
     .map(identToArrayIdent)
     .map(dataTypeToArrayKeyword);
